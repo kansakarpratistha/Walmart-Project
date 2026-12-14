@@ -1,0 +1,19 @@
+models:
+  - name: products_t
+    description: "This table contains product information."
+    columns:
+      - name: product_id
+        description: "The unique identifier for each product"
+        data_tests:
+            - not_null
+            - unique:
+                  config:
+                    where: "price > 0"
+  - name: orders_t
+    description: "This table contains order information."
+    columns:
+      - name: order_id
+        description: "The unique identifier for each order"
+        data_tests:
+          - not_null
+          - unique
